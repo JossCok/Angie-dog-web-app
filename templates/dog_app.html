@@ -1,0 +1,77 @@
+{% extends "base.html" %} {% block title %}Dog Profile{% endblock %} {% block
+content %} {% with messages = get_flashed_messages() %} {% if messages %}
+<div class="flash-message">{{ messages[0] }}</div>
+{% endif %} {% endwith %} {% if dog %}
+<h1>🐶 Welcome back, {{ dog.name }}!</h1>
+<!-- Dog profile dashboard -->
+<div class="dashboard">
+  <img
+    src="{{ url_for('static', filename='uploads/' ~ dog.photo) }}"
+    alt="Dog Photo"
+    class="dog-photo-round"
+  />
+  <div class="profile-info">
+    <p><strong>Age:</strong> {{ dog.age }} years</p>
+    <p><strong>Breed:</strong> {{ dog.breed }}</p>
+    <p><strong>Weight:</strong> {{ dog.weight }} kg</p>
+    <p><strong>Favorite Food:</strong> {{ dog.food }}</p>
+    <p><strong>Vet Contact:</strong> {{ dog.vet }}</p>
+  </div>
+</div>
+{% else %}
+<h1>🐶 Create Your Dog's Profile</h1>
+<div class="intro-text">
+  <p>
+    Why create a dog profile? This app helps you track and organize your pup’s
+    health. It’s built for dog people—like me, inspired by my lovely Angie 🧡
+  </p>
+</div>
+
+<!-- Log in animation -->
+<div class="paw-trail">
+  <span class="paw">🐾</span>
+  <span class="paw">🐾</span>
+  <span class="paw">🐾</span>
+</div>
+
+<!-- Profile creation form -->
+<form method="POST" enctype="multipart/form-data" class="styled-form">
+  <input type="text" name="name" placeholder="Dog's Name" required />
+  <input type="number" name="age" placeholder="Age in years" required />
+  <input type="text" name="breed" placeholder="Breed" required />
+  <input type="number" name="weight" placeholder="Weight in kg" required />
+  <input type="text" name="food" placeholder="Favorite Food" />
+  <input type="text" name="vet" placeholder="Vet Contact" />
+  <input type="file" name="photo" accept="image/*" />
+  <button type="submit" class="btn-orange">Save Profile</button>
+</form>
+{% endif %}
+
+<!-- Just some additional -->
+
+<div class="intro-text">
+  <h2>Here’s what’s coming up this week:</h2>
+  {% if events %}
+
+  <ul>
+    {% for event in events %}
+    <li>🐕 {{ event.type }} on {{ event.date }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No upcoming events. Angie’s calendar is clear for now! 🐾</p>
+  {% endif %}
+</div>
+
+<!-- Dog Tips -->
+<h2>Today’s Care Tip</h2>
+{% if tip %}
+<div class="tip-box">
+  <p>{{ tip }}</p>
+</div>
+{% else %}
+<div class="tip-box">
+  <p>🐾 No tip available today. Give Angie a hug instead!</p>
+</div>
+{% endif %} {% endblock %}
+<!-- this closes the entire content block -->

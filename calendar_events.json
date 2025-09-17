@@ -1,0 +1,28 @@
+{
+  "events": [
+    {
+      "id": "f72470f9-c4b4-4cdb-bc5b-b96523738ba8",
+      "date": "2025-09-01",
+      "type": "Vaccination",
+      "notes": "Protiv zaraznih bolesti."
+    },
+    {
+      "id": "5d677b98-ef22-4adc-bf83-ca22dd3ef704",
+      "date": "2025-09-10",
+      "type": "Vet Checkup",
+      "notes": ""
+    },
+    {
+      "id": "168bf6a8-6023-40a9-9c89-d3f3b8d964eb",
+      "date": "2025-09-06",
+      "type": "Grooming",
+      "notes": ""
+    },
+    {
+      "id": "b348954d-dcce-44b4-b0a6-70f9eba5f77f",
+      "date": "2025-11-10",
+      "type": "Vaccination",
+      "notes": "Protiv zaraznih besnila."
+    }
+  ]
+}

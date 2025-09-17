@@ -1,0 +1,104 @@
+{% extends "base.html" %} {% block title %}Health Calendar{% endblock %} {%
+block content %}
+<div class="container">
+  <h1>📅 Health Calendar</h1>
+
+  {% with messages = get_flashed_messages() %} {% if messages %}
+  <div class="flash-message">{{ messages[0] }}</div>
+  {% endif %} {% endwith %}
+
+  <div class="calendar-tools">
+    <!-- Add Event Form -->
+    <form method="POST" id="add-event" class="tool-form">
+      <input type="date" name="date" required title="Select a date" />
+      <input
+        type="text"
+        name="type"
+        placeholder="Event Type (e.g. Vaccination)"
+        required
+      />
+      <input type="text" name="notes" placeholder="Notes (optional)" />
+      <button type="submit" class="btn-orange">➕ Add Event</button>
+    </form>
+
+    <!-- Filter Form -->
+    <div class="filter-inline">
+      <form method="GET" action="/calendar" class="filter-form">
+        <label for="type">Filter by Type:</label>
+        <select name="type" id="type">
+          <option value="">All</option>
+          <option value="Vaccination">Vaccination</option>
+          <option value="Vet Checkup">Vet Checkup</option>
+          <option value="Grooming">Grooming</option>
+        </select>
+        <button type="submit" class="btn-orange">🔍</button>
+      </form>
+    </div>
+  </div>
+  <!-- Event list -->
+  {% if events %}
+  <h2 class="section-title">Manage Health Events</h2>
+  <div class="event-section">
+    <div class="event-list">
+      {% set today = current_date %} {% for event in events %} {% set is_past =
+      event.date < today %}
+      <!-- Event card -->
+      <div
+        class="event-card {{ event.type|lower|replace(' ', '') }} {% if is_past %}past-event{% else %}upcoming-event{% endif %}"
+      >
+        <strong>
+          {% if is_past %}✅{% else %}🕒{% endif %} {{ event.date }} </strong
+        ><br />
+        <span>{{ event.type }}</span><br />
+        {% if event.notes %}
+        <em>{{ event.notes }}</em><br />
+        {% endif %}
+        <!-- Edit and delete button -->
+        <div class="button-group event-actions">
+          <form
+            method="GET"
+            action="{{ url_for('edit_event', event_id=event.id) }}"
+          >
+            <button type="submit" class="btn-orange" title="Edit this event">
+              ✏️ Edit
+            </button>
+          </form>
+          <form
+            method="POST"
+            action="{{ url_for('delete_event', event_id=event.id) }}"
+          >
+            <button type="submit" class="btn logout" title="Delete this event">
+              🗑️ Delete
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <p>No events added yet.</p>
+  {% endif %}
+  <!-- To dashboard button-->
+  <div class="button-group spaced center-footer">
+    <a href="{{ url_for('home') }}" class="btn-orange">🔙 Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<!-- Smooth scroll to add event form if URL has #add event -->
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const hash = window.location.hash;
+    if (hash === "#add-event") {
+      const form = document.getElementById("add-event");
+      if (form) {
+        form.scrollIntoView({ behavior: "smooth" });
+        form.classList.add("highlight-on-scroll");
+        setTimeout(() => {
+          form.classList.remove("highlight-on-scroll");
+        }, 1500);
+      }
+    }
+  });
+</script>
+{% endblock %}

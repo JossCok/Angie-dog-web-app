@@ -1,0 +1,55 @@
+{% extends "base.html" %} {% block title %}Edit Dog Profile{% endblock %} {%
+block content %}
+<!-- Edit dog profile page -->
+<div class="container">
+  <h1>🐶 Edit Dog Profile</h1>
+
+  <form method="POST" class="styled-form">
+    <input
+      type="text"
+      name="name"
+      value="{{ dog.name }}"
+      placeholder="Name"
+      required
+    />
+    <input
+      type="number"
+      name="age"
+      value="{{ dog.age }}"
+      placeholder="Age"
+      required
+    />
+    <input
+      type="text"
+      name="breed"
+      value="{{ dog.breed }}"
+      placeholder="Breed"
+      required
+    />
+    <input
+      type="number"
+      name="weight"
+      value="{{ dog.weight }}"
+      placeholder="Weight (kg)"
+      required
+    />
+    <input
+      type="text"
+      name="food"
+      value="{{ dog.food }}"
+      placeholder="Food brand/type"
+    />
+    <input
+      type="text"
+      name="vet"
+      value="{{ dog.vet }}"
+      placeholder="Vet name/contact"
+    />
+
+    <div class="button-group spaced">
+      <button type="submit" class="btn-orange">💾 Save Changes</button>
+      <a href="{{ url_for('view_profile') }}" class="btn-orange">🔙 Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

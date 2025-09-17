@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Dog App{% endblock %}</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Quicksand&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- CSS for Manage Health Events icon and color -->
+    <style>
+      .past-event {
+        background-color: #f0f0f0;
+        color: #888;
+        border-left: 5px solid #ccc;
+      }
+
+      .upcoming-event {
+        background-color: #fff8f0;
+        color: #333;
+        border-left: 5px solid #ff6600; /* Angie orange */
+      }
+    </style>
+    <!-- Shared Navigation Bar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="logo">🐾 Angie Dog Log</span>
+      </div>
+      <div class="nav-toggle" onclick="toggleNav()">☰</div>
+      <div class="nav-right" id="nav-links">
+        <a href="{{ url_for('home') }}">Dashboard</a>
+        <a href="{{ url_for('calendar') }}">Health Calendar</a>
+        <a href="{{ url_for('calendar_grid') }}">Monthly View</a>
+        <a href="{{ url_for('view_profile') }}">Dog Profile</a>
+        <a href="{{ url_for('edit_profile') }}">✏️ Edit Profile</a>
+        <a href="{{ url_for('logout') }}" class="logout">🚪 Log Out</a>
+      </div>
+    </nav>
+
+    <!-- Page-Specific Content -->
+    <div class="container">{% block content %}{% endblock %}</div>
+
+    <!-- Toggle Script -->
+    <script>
+      function toggleNav() {
+        const nav = document.getElementById("nav-links");
+        nav.classList.toggle("show");
+      }
+      document.querySelectorAll("#nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          document.getElementById("nav-links").classList.remove("show");
+        });
+      });
+    </script>
+
+    <!-- Tooltip script-->
+
+    <script>
+      function isMobile() {
+        return window.innerWidth <= 768;
+      }
+
+      if (window.innerWidth <= 768) {
+        const tooltip = document.createElement("div");
+        tooltip.className = "global-tooltip";
+        document.body.appendChild(tooltip);
+
+        document.querySelectorAll(".event").forEach((event) => {
+          event.addEventListener("click", function (e) {
+            e.stopPropagation();
+            tooltip.textContent =
+              event.getAttribute("data-tooltip") || event.textContent;
+            tooltip.style.display = "block";
+          });
+        });
+
+        document.addEventListener("click", () => {
+          tooltip.style.display = "none";
+        });
+      }
+    </script>
+
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

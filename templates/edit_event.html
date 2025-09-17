@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Event</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    {% extends "base.html" %} {% block title %}Health Calendar{% endblock %} {%
+    block content %}
+    <!-- Your page-specific content goes here -->
+    <h1>✏️ Edit Calendar Event</h1>
+    <div class="container">
+      <h2>Edit Calendar Event</h2>
+      <form method="POST" class="styled-form">
+        <input
+          type="date"
+          name="date"
+          value="{{ event.date }}"
+          required
+          title="Select event date"
+        />
+
+        <input
+          type="text"
+          name="type"
+          value="{{ event.type }}"
+          required
+          placeholder="Event Type (e.g. Vaccination)"
+          title="Enter event type"
+        />
+
+        <input
+          type="text"
+          name="notes"
+          value="{{ event.notes }}"
+          placeholder="Notes (optional)"
+          title="Add notes if needed"
+        />
+
+        <div class="edit-buttons">
+          <button type="submit" class="btn-orange">💾 Save Changes</button>
+          <a href="{{ url_for('calendar') }}" class="btn logout">❌ Cancel</a>
+        </div>
+      </form>
+    </div>
+
+    {% endblock %}
+  </body>
+</html>

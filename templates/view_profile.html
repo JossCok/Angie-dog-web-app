@@ -1,0 +1,32 @@
+{% extends "base.html" %} {% block title %}Dog Profile Summary{% endblock %} {%
+block content %}
+<!-- View dog profile page -->
+<div class="container">
+  <h1>🐶 Dog Profile Summary</h1>
+
+  {% if dog %}
+  <div class="profile-card">
+    <p><strong>Name:</strong> {{ dog.name }}</p>
+    <p><strong>Age:</strong> {{ dog.age }} years</p>
+    <p><strong>Breed:</strong> {{ dog.breed }}</p>
+    <p><strong>Weight:</strong> {{ dog.weight }} kg</p>
+    <p><strong>Favorite Food:</strong> {{ dog.food }}</p>
+    <p><strong>Vet Contact:</strong> {{ dog.vet }}</p>
+
+    {% if dog.photo %}
+    <img
+      src="{{ url_for('static', filename='uploads/' ~ dog.photo) }}"
+      alt="Dog Photo"
+      class="dog-photo-square"
+    />
+    {% endif %}
+  </div>
+  {% else %}
+  <p>No profile data available.</p>
+  {% endif %}
+
+  <div class="button-group spaced center-footer">
+    <a href="{{ url_for('home') }}" class="btn-orange">🔙 Back to Dashboard</a>
+  </div>
+</div>
+{% endblock %}

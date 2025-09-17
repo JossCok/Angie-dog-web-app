@@ -1,0 +1,62 @@
+{% extends "base.html" %} {% block title %}Health Calendar{% endblock %} {%
+block content %}
+
+<!-- Calendar title -->
+<h1>📅 {{ month }}/{{ year }} Calendar</h1>
+<!-- Weekday headers -->
+<div class="calendar-weekdays">
+  <div class="weekday">Mon</div>
+  <div class="weekday">Tue</div>
+  <div class="weekday">Wed</div>
+  <div class="weekday">Thu</div>
+  <div class="weekday">Fri</div>
+  <div class="weekday">Sat</div>
+  <div class="weekday">Sun</div>
+</div>
+
+<!-- Calendar grid -->
+<div class="calendar-grid">
+  {% for events in calendar_days %} {% set day_number = loop.index0 - first_day
+  + 1 %}
+
+  <!-- Highlight current day -->
+  <div class="day-cell {% if day_number == current_day %}today{% endif %}">
+    {% if day_number > 0 and day_number <= num_days %}
+    <strong>{{ day_number }}</strong>
+    {% endif %} {% for event in events %}
+
+    <!-- Event details -->
+    <div
+      class="event {{ event.normalized_type }}"
+      data-tooltip="{{ event.notes }}"
+    >
+      {{ event.type }}
+      <div class="tooltip">{{ event.notes }}</div>
+    </div>
+
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Navigation buttons -->
+<div class="button-group spaced">
+  <a
+    href="{{ url_for('calendar_grid', month=month-1 if month > 1 else 12, year=year if month > 1 else year-1) }}"
+    class="btn-orange"
+    >⬅️ Previous Month</a
+  >
+  <a
+    href="{{ url_for('calendar_grid', month=month+1 if month < 12 else 1, year=year if month < 12 else year+1) }}"
+    class="btn-orange"
+    >➡️ Next Month</a
+  >
+</div>
+<!-- Back buttons -->
+<div class="button-group spaced">
+  <a href="{{ url_for('home') }}" class="btn-orange">🏠 Back to Dashboard</a>
+  <a href="{{ url_for('calendar') }}" class="btn-orange"
+    >🔙 Back to Health Calendar</a
+  >
+</div>
+{% endblock %}

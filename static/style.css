@@ -541,3 +541,12 @@ input,
   word-break: break-word;
   display: none;
 }
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+  background-color: #f9f9f9;
+  border-top: 1px solid #ddd;
+}

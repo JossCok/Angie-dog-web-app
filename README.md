@@ -1,4 +1,5 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Built with Flask](https://img.shields.io/badge/Built%20with-Flask-blue)
 
 
 # 🐾 Angie’s Dog App

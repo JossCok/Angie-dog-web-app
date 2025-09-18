@@ -1,3 +1,6 @@
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+
+
 # 🐾 Angie’s Dog App
 
 Angie’s Dog App is a joyful, personal health tracker for your dog designed to log vet visits, vaccinations, grooming appointments, and more. Built with love and Flask, this calendar-based web app helps pet owners stay organized and celebrate their pup’s wellbeing.

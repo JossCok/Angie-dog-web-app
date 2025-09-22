@@ -1,9 +1,9 @@
 {
-  "name": "Endzi",
-  "age": "3",
-  "breed": "Daschund",
+  "name": "Dogie",
+  "birthdate": "2022-05-10",
+  "breed": "Dachshund",
   "weight": "10",
-  "food": "Josi",
-  "vet": "Jelena",
-  "photo": "Endzi.jpg"
+  "food": "Happy",
+  "vet": "Vet ",
+  "photo": "Copilot_20250919_123355.png"
 }

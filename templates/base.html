@@ -87,7 +87,22 @@
       }
     </script>
 
-    <footer>Made with ❤️ for Angie. </footer>
+    <!-- Flash animation script -->
+    <script>
+      window.addEventListener("DOMContentLoaded", () => {
+        const flash = document.querySelector(".flash-message");
+        const cardWrapper = document.querySelector(".profile-card-wrapper");
+
+        if (flash && cardWrapper) {
+          setTimeout(() => {
+            flash.remove(); // remove flash message
+            cardWrapper.classList.add("slide-up"); // trigger smooth slide
+          }, 3000); // match flash animation duration
+        }
+      });
+    </script>
+
+    <footer>Made with ❤️ for Angie.</footer>
 
     {% block scripts %}{% endblock %}
   </body>

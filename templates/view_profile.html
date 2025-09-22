@@ -4,27 +4,39 @@ block content %}
 <div class="container">
   <h1>🐶 Dog Profile Summary</h1>
 
-  {% if dog %}
-  <div class="profile-card">
-    <p><strong>Name:</strong> {{ dog.name }}</p>
-    <p><strong>Age:</strong> {{ dog.age }} years</p>
-    <p><strong>Breed:</strong> {{ dog.breed }}</p>
-    <p><strong>Weight:</strong> {{ dog.weight }} kg</p>
-    <p><strong>Favorite Food:</strong> {{ dog.food }}</p>
-    <p><strong>Vet Contact:</strong> {{ dog.vet }}</p>
-
-    {% if dog.photo %}
-    <img
-      src="{{ url_for('static', filename='uploads/' ~ dog.photo) }}"
-      alt="Dog Photo"
-      class="dog-photo-square"
-    />
-    {% endif %}
+  <!-- Flash message -->
+  {% with messages = get_flashed_messages() %} {% if messages %}
+  <div class="flash-message">
+    {% for message in messages %}
+    <p>{{ message }}</p>
+    {% endfor %}
   </div>
+  {% endif %} {% endwith %}
+  <!-- Profile details -->
+  {% if dog %}
+  <div class="profile-card-wrapper">
+    <div class="profile-card">
+      <p><strong>Name:</strong> {{ dog.name }}</p>
+      <p><strong>Age:</strong> {{ age }} years</p>
+      <p><strong>Breed:</strong> {{ dog.breed }}</p>
+      <p><strong>Weight:</strong> {{ dog.weight }} kg</p>
+      <p><strong>Favorite Food:</strong> {{ dog.food }}</p>
+      <p><strong>Vet Contact:</strong> {{ dog.vet }}</p>
+
+      {% if dog.photo %}
+      <img
+        src="{{ url_for('static', filename='uploads/' ~ dog.photo) }}"
+        alt="Dog Photo"
+        class="dog-photo-square"
+      />
+      {% endif %}
+    </div>
+  </div>
+
   {% else %}
   <p>No profile data available.</p>
   {% endif %}
-
+  <!-- Dashboard button -->
   <div class="button-group spaced center-footer">
     <a href="{{ url_for('home') }}" class="btn-orange">🔙 Back to Dashboard</a>
   </div>

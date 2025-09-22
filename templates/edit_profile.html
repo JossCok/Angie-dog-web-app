@@ -12,13 +12,9 @@ block content %}
       placeholder="Name"
       required
     />
-    <input
-      type="number"
-      name="age"
-      value="{{ dog.age }}"
-      placeholder="Age"
-      required
-    />
+    <input type="date" name="birthdate" value="{{ dog.birthdate }}" required />
+    <small style="color: #666">🎂 Add birthday to get age automatically</small>
+
     <input
       type="text"
       name="breed"

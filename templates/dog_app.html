@@ -4,19 +4,23 @@ content %} {% with messages = get_flashed_messages() %} {% if messages %}
 {% endif %} {% endwith %} {% if dog %}
 <h1>🐶 Welcome back, {{ dog.name }}!</h1>
 <!-- Dog profile dashboard -->
-<div class="dashboard">
-  <img
-    src="{{ url_for('static', filename='uploads/' ~ dog.photo) }}"
-    alt="Dog Photo"
-    class="dog-photo-round"
-  />
+  <div class="dashboard-card">
+  <div class="photo-wrapper">
+    <img src="{{ url_for('static', filename='uploads/' ~ dog.photo) }}" class="dog-photo-round" />
+    <form action="/update-photo" method="POST" enctype="multipart/form-data" class="camera-form">
+      <label for="new_photo" class="camera-icon">📷</label>
+      <input type="file" id="new_photo" name="new_photo" onchange="this.form.submit()" hidden />
+    </form>
+  </div>
+
   <div class="profile-info">
-    <p><strong>Age:</strong> {{ dog.age }} years</p>
+    <p><strong>Age:</strong> {{ age }} years</p>
     <p><strong>Breed:</strong> {{ dog.breed }}</p>
     <p><strong>Weight:</strong> {{ dog.weight }} kg</p>
     <p><strong>Favorite Food:</strong> {{ dog.food }}</p>
     <p><strong>Vet Contact:</strong> {{ dog.vet }}</p>
   </div>
+</div>
 </div>
 {% else %}
 <h1>🐶 Create Your Dog's Profile</h1>
@@ -37,7 +41,9 @@ content %} {% with messages = get_flashed_messages() %} {% if messages %}
 <!-- Profile creation form -->
 <form method="POST" enctype="multipart/form-data" class="styled-form">
   <input type="text" name="name" placeholder="Dog's Name" required />
-  <input type="number" name="age" placeholder="Age in years" required />
+  <input type="date" name="birthdate" placeholder="Dog's Birthday" required />
+  
+  <p><strong>Age:</strong> {{ age }} years</p>
   <input type="text" name="breed" placeholder="Breed" required />
   <input type="number" name="weight" placeholder="Weight in kg" required />
   <input type="text" name="food" placeholder="Favorite Food" />
@@ -50,7 +56,7 @@ content %} {% with messages = get_flashed_messages() %} {% if messages %}
 <!-- Just some additional -->
 
 <div class="intro-text">
-  <h2>Here’s what’s coming up this week:</h2>
+  <h2>Here’s what’s coming up next:</h2>
   {% if events %}
 
   <ul>

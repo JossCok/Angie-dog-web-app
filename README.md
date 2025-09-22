@@ -1,3 +1,11 @@
+<<<<<<< HEAD
+=======
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+![Built with Flask](https://img.shields.io/badge/Built%20with-Flask-blue)
+
+
+# 🐾 Angie’s Dog App
+>>>>>>> 991623c8307a6e0d0c2a20a077c61f130c3954be
 
 
 
@@ -13,11 +21,32 @@
   
   >
 
+<<<<<<< HEAD
     <style>
 :root {
   --fontStack-monospace: "Monaspace Neon", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace !important;
 }
 </style>
+=======
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Dog Profile Summary
+![Profile](screenshots/profile.png)
+
+### Edit Profile Form
+![Edit Profile](screenshots/edit-profile.png)
+
+### Calendar View
+![Calendar](screenshots/calendar.png)
+
+### Calendar Grid
+![Calendar Grid](screenshots/calendar-grid.png)
+
+### Edit Event Form
+![Edit Event](screenshots/edit-event.png)
+
+>>>>>>> 991623c8307a6e0d0c2a20a077c61f130c3954be
 
 
 
@@ -2186,3 +2215,13 @@ This project is licensed under the <a href="https://opensource.org/licenses/MIT"
   </body>
 </html>
 
+<<<<<<< HEAD
+=======
+Created by Joss, a passionate developer, dog lover, and visual problem solver. This is her first solo coded web app, built with care and creativity to help track her dachshund Angie’s health journey.
+
+---
+
+📝 License  
+This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+
+>>>>>>> 991623c8307a6e0d0c2a20a077c61f130c3954be

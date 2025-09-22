@@ -26,7 +26,24 @@ Angie’s Dog App is a joyful, personal health tracker for your dog designed to 
 
 ## 📸 Screenshots
 
-_(Add screenshots or GIFs here once you’re ready)_
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Dog Profile Summary
+![Profile](screenshots/profile.png)
+
+### Edit Profile Form
+![Edit Profile](screenshots/edit-profile.png)
+
+### Calendar View
+![Calendar](screenshots/calendar.png)
+
+### Calendar Grid
+![Calendar Grid](screenshots/calendar-grid.png)
+
+### Edit Event Form
+![Edit Event](screenshots/edit-event.png)
+
 
 ## 🚀 Getting Started
 
@@ -44,4 +61,10 @@ _(Add screenshots or GIFs here once you’re ready)_
 
 ## 🐶 About the Creator
 
-Created by Joss a passionate developer, dog lover, and visual problem solver. This is her first solo coded web app, built with care and creativity to help track her dachshund Angie’s health journey.
+Created by Joss, a passionate developer, dog lover, and visual problem solver. This is her first solo coded web app, built with care and creativity to help track her dachshund Angie’s health journey.
+
+---
+
+📝 License  
+This project is licensed under the [MIT License](https://opensource.org/licenses/MIT).
+

@@ -7,7 +7,7 @@ import uuid
 from calendar import monthrange
 from datetime import datetime, date
 import random
-# Angie says hi from Joss's laptop!
+
 app = Flask(__name__)
 app.secret_key = 'your_secret_key'
 

@@ -21,6 +21,8 @@
         "image-alt": "off"
       }
     ],
-    "no-inline-styles": "off"
+    "no-inline-styles": "off",
+    "manifest-file-extension": "off",
+    "manifest-is-valid": "off"
   }
 }

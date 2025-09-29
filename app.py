@@ -310,6 +310,15 @@ def calculate_age(birthdate_str):
     today = date.today()
     return today.year - birthdate.year - ((today.month, today.day) < (birthdate.month, birthdate.day))
 
+# Service worker route
+@app.route('/service-worker.js')
+def sw():
+    return app.send_static_file('service-worker.js')
+
+# Run the app in debug mode
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
+
 # Run the app
 if __name__ == '__main__':
         app.run(debug=True)
